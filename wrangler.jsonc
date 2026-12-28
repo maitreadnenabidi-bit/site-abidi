@@ -2,6 +2,7 @@
 {
   "name": "site-abidi",
   "compatibility_date": "2026-12-01",
+  "main": "worker.js",
   "build": { "command": "node build.js" },
   "assets": { "directory": "." }
 }

@@ -213,5 +213,5 @@ if (depot) {
   fs.writeFileSync(f, c);
 }
 // Fichiers que Cloudflare ne doit pas publier. Écrit ici car l'envoi par le site GitHub ignore les fichiers commençant par un point.
-if (process.env.WORKERS_CI) fs.writeFileSync(ici('.assetsignore'), ['.*', 'node_modules', 'wrangler.jsonc', 'netlify.toml', 'build.js', 'markdown.js', 'content', 'audio'].join('\n'));
+if (process.env.WORKERS_CI) fs.writeFileSync(ici('.assetsignore'), ['.*', 'node_modules', 'wrangler.jsonc', 'worker.js', 'netlify.toml', 'build.js', 'markdown.js', 'content', 'audio'].join('\n'));
 console.log(`index.html à jour, ${articles.length} articles dont ${articles.filter(aTexte).length} avec texte`);
