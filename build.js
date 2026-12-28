@@ -88,8 +88,8 @@ for (const [nom, contenu] of Object.entries(blocs)) {
   html = html.slice(0, a + debut.length) + contenu + html.slice(b);
 }
 // Adresse officielle pour Google et le partage. Netlify fournit URL : elle suit le nom du site ou le domaine.
-// Cloudflare Pages donne https://<code>.<projet>.pages.dev : on enlève le code. Avec un domaine, ajouter la variable URL dans Cloudflare.
-const site = process.env.URL || process.env.CF_PAGES_URL?.replace(/^(https:\/\/)[^.]+\.(?=[^.]+\.pages\.dev)/, '$1');
+// Cloudflare ne fournit pas l'adresse : après l'achat du domaine, la remplacer ici.
+const site = process.env.URL || (process.env.WORKERS_CI && 'https://site-abidi.maitreadnenabidi.workers.dev');
 const adresses = [];
 function officiel(p, chemin) {
   if (!site) return p;
