@@ -1,8 +1,9 @@
-# Tableau de bord (/admin). "repo" et "branch" sont remplis par build.js sur Netlify.
+# Tableau de bord (/admin). Sur Netlify, build.js met à jour "repo" et "branch".
 backend:
   name: github
-  repo: PROPRIETAIRE/DEPOT
+  repo: maitreadnenabidi-bit/site-abidi
   branch: main
+  site_domain: maitredridiii.netlify.app # la connexion GitHub passe par ce projet Netlify, même si le site est hébergé ailleurs : ne pas le supprimer
   commit_messages:
     create: "Nouvel article : {{slug}}"
     update: "Mise à jour du site : {{slug}}"
