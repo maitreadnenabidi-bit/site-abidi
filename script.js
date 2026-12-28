@@ -45,28 +45,21 @@ document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', 
   try { localStorage.setItem('lang', l); } catch (e) {} // bloqué si le visiteur refuse le stockage
 }));
 
-// Couleurs : sombre par défaut, claires au clic (le choix enregistré est appliqué dans le <head>)
+// Couleurs : claires par défaut, sombres au clic (le choix enregistré est appliqué dans le <head>)
 const couleurs = document.getElementById('couleurs');
 couleurs.addEventListener('click', () => {
   const clair = html.classList.toggle('clair');
   document.querySelector('meta[name="theme-color"]').content = clair ? '#FBF9F4' : '#0B0B0B';
   majLiens();
-  try { localStorage.setItem('couleurs', clair ? 'clair' : 'sombre'); } catch (e) {}
+  try { localStorage.setItem('theme', clair ? 'clair' : 'sombre'); } catch (e) {}
 });
-
-// Musique : seulement au clic (les navigateurs bloquent le son automatique), en pause quand l'onglet est masqué
-const musique = document.getElementById('musique'), lecteur = document.getElementById('lecteur');
-musique.addEventListener('click', () => { if (lecteur.paused) lecteur.play().catch(() => {}); else lecteur.pause(); });
-['play', 'pause', 'error'].forEach(n => lecteur.addEventListener(n, () => musique.setAttribute('aria-pressed', n === 'play')));
-document.addEventListener('visibilitychange', () => { if (document.hidden) lecteur.pause(); });
 
 // Libellés et message WhatsApp dans la langue affichée
 function majLiens() {
-  const texte = tr('Bonjour Maître, je souhaite contacter votre cabinet.', 'السلام عليكم أستاذ، أرغب في التواصل مع مكتبكم.', 'Hello Maître, I would like to contact your law office.');
+  const texte = tr('Bonjour Maître, je souhaite contacter votre cabinet.', 'السلام عليكم أستاذ، أرغب في التواصل مع مكتبكم.', 'Hello, I would like to contact your law office.');
   document.querySelectorAll('.js-wa').forEach(a => { a.href = 'https://wa.me/21698521002?text=' + encodeURIComponent(texte); });
-  couleurs.setAttribute('aria-label', tr('Couleurs claires', 'الألوان الفاتحة', 'Light colours'));
-  couleurs.setAttribute('aria-pressed', html.classList.contains('clair'));
-  musique.setAttribute('aria-label', tr('Musique douce', 'موسيقى هادئة', 'Soft music'));
+  couleurs.setAttribute('aria-label', tr('Couleurs sombres', 'الألوان الداكنة', 'Dark colours'));
+  couleurs.setAttribute('aria-pressed', !html.classList.contains('clair'));
   const haut = fleche.classList.contains('haut');
   fleche.setAttribute('aria-label', haut ? tr('Haut de page', 'إلى أعلى الصفحة', 'Back to top') : tr('Bas de page', 'إلى أسفل الصفحة', 'Go to bottom'));
 }
@@ -163,7 +156,7 @@ document.getElementById('rdv-form').addEventListener('submit', e => {
        'Type : ' + texte('mode'), 'Date : ' + jour, 'Heure : ' + form.heure.value],
     ['السلام عليكم، أرغب في حجز موعد مع الأستاذ عدنان العبيدي.', '', 'الاسم: ' + form.nom.value.trim(), 'الموضوع: ' + texte('objet'),
        'نوع الموعد: ' + texte('mode'), 'التاريخ: ' + jour, 'الساعة: ' + form.heure.value],
-    ['Hello, I would like an appointment with Maître Adnen ABIDI.', '', 'Name: ' + form.nom.value.trim(), 'Subject: ' + texte('objet'),
+    ['Hello, I would like an appointment with Lawyer Adnen Abidi.', '', 'Name: ' + form.nom.value.trim(), 'Subject: ' + texte('objet'),
        'Type: ' + texte('mode'), 'Date: ' + jour, 'Time: ' + form.heure.value]).join('\n');
   window.open('https://wa.me/21698521002?text=' + encodeURIComponent(message), '_blank', 'noopener');
 });
@@ -177,11 +170,12 @@ function estOuvert(d) {
   return p.weekday !== 'Sun' && +p.hour >= 9 && +p.hour < 17;
 }
 function majStatut() {
-  const s = document.getElementById('status'), ouvert = estOuvert(new Date());
-  if (!s) return;
-  s.hidden = false;
-  s.classList.toggle('open', ouvert);
-  s.textContent = ouvert ? tr('Ouvert', 'مفتوح الآن', 'Open now') : tr('Fermé actuellement', 'مغلق الآن', 'Closed now');
+  const ouvert = estOuvert(new Date());
+  document.querySelectorAll('.status').forEach(s => {
+    s.hidden = false;
+    s.classList.toggle('open', ouvert);
+    s.textContent = ouvert ? tr('Ouvert', 'مفتوح الآن', 'Open now') : tr('Fermé actuellement', 'مغلق الآن', 'Closed now');
+  });
 }
 majStatut();
 majLiens();

@@ -76,7 +76,7 @@ const blocs = {
   missions: lignes(parcours.missions, x => `<li><b>${t(x, 'titre')}</b><span>${t(x, 'texte')}</span></li>`),
   domaines: lignes(lire('domaines').domaines, x => `<article class="card reveal">${icone(x.icone)}<h3>${t(x, 'titre')}</h3><p>${t(x, 'texte')}</p></article>`),
   bandeau: serie(false) + serie(true),
-  prix: lignes(distinctions.prix.slice(0, 4), prix),
+  prix: lignes(distinctions.prix.slice(0, 1), prix), // accueil : le premier de la liste, tous sont dans distinctions.html
   articles: lignes(articles.slice(0, 3), x => `<li><span class="date"><bdi>${e(x.date.slice(0, 4))}</bdi></span><div><h3>${titreArticle(x)}</h3><p>${x.revue_ar ? ta(x, 'revue') : extraits(x)}</p></div></li>`),
 };
 
@@ -124,7 +124,7 @@ page('articles.html', {
       <div class="section-head">
         <span class="eyebrow">${l3('Publications', 'المقالات', 'Publications')}</span>
         <h1>${l3('Articles juridiques', 'المقالات القانونية', 'Legal articles')}</h1>
-        <p>${l3('Études et articles de Maître Adnen ABIDI', 'دراسات ومقالات بقلم الأستاذ عدنان العبيدي', 'Studies and articles by Maître Adnen ABIDI')}</p>
+        <p>${l3('Études et articles de Maître Adnen ABIDI', 'دراسات ومقالات بقلم الأستاذ عدنان العبيدي', 'Studies and articles by Lawyer Adnen Abidi')}</p>
       </div>
       <div class="cards three">
         ${lignes(articles, x => `<article class="card article">${x.photo ? `<img src="${src(x.photo)}" alt="" loading="lazy">` : ''}<span class="date">${dateArticle(x)}</span><h2>${titreArticle(x)}</h2>${x.revue_ar ? `<p class="revue">${ta(x, 'revue')}</p>` : ''}${aTexte(x) ? `<p>${extraits(x)}</p><span class="lire" aria-hidden="true">${l3("Lire l'article", 'اقرأ المقال', 'Read the article')}</span>` : ''}</article>`)}
@@ -164,7 +164,7 @@ page('galerie.html', {
       <div class="section-head">
         <span class="eyebrow">${l3('Galerie', 'الصور', 'Gallery')}</span>
         <h1>${l3('Moments en images', 'محطّات في صور', 'Moments in pictures')}</h1>
-        <p>${l3('Plaidoiries, concours et médias', 'مرافعات ومسابقات وحضور إعلامي', 'Pleadings, competitions and media')}</p>
+        <p>${l3('Plaidoiries, concours et médias', 'مرافعات ومسابقات وحضور إعلامي', 'Advocacy, competitions and media')}</p>
       </div>
       <div class="galerie">
         ${lignes(lire('galerie').photos, x => `<figure>${lien(x.photo, x.titre_ar)}<figcaption>${t(x, 'titre')}</figcaption></figure>`)}
@@ -188,7 +188,7 @@ for (const x of articles.filter(aTexte)) {
       <header>
         <span class="date">${dateArticle(x)}</span>
         <h1>${ta(x, 'titre')}</h1>
-        <p>${l3('Par Maître Adnen ABIDI', 'بقلم الأستاذ عدنان العبيدي', 'By Maître Adnen ABIDI')}</p>
+        <p>${l3('Par Maître Adnen ABIDI', 'بقلم الأستاذ عدنان العبيدي', 'By Lawyer Adnen Abidi')}</p>
         ${x.revue_ar ? `<p class="revue">${ta(x, 'revue')}</p>` : ''}
       </header>
       ${x.photo ? `<img class="couverture" src="${src(x.photo)}" alt="">` : ''}

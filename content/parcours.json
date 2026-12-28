@@ -1,18 +1,18 @@
 {
   "intro_fr": "Avocat près la Cour de cassation, Maître Adnen ABIDI allie la pratique de la plaidoirie en concours internationaux, l'expertise législative et la recherche universitaire en sciences criminelles.",
-  "intro_en": "An attorney before the Court of Cassation, Maître Adnen ABIDI combines pleading in international competitions, legislative expertise and academic research in criminal sciences.",
+  "intro_en": "An attorney before the Court of Cassation, Adnen Abidi combines experience in international advocacy competitions, legislative expertise and academic research in criminal sciences.",
   "intro_ar": "محامٍ لدى محكمة التعقيب، يجمع الأستاذ عدنان العبيدي بين الترافع في المسابقات الدولية والخبرة التشريعية والبحث الأكاديمي في العلوم الجنائية.",
   "profil": [
     {
       "icone": "balance",
       "titre_fr": "Plaidoirie internationale",
-      "titre_en": "International pleading",
+      "titre_en": "International advocacy",
       "titre_ar": "الترافع على الصعيد الدولي",
       "texte_fr": "Participation à des concours internationaux consacrés aux droits de l'homme et aux droits de la défense, et plusieurs prix de plaidoirie.",
-      "texte_en": "Participation in international competitions devoted to human rights and the rights of the defence, and several pleading awards.",
+      "texte_en": "Participation in international competitions devoted to human rights and the rights of the defence, with several advocacy awards.",
       "texte_ar": "مشاركات في مسابقات دولية مخصصة لحقوق الإنسان وحقوق الدفاع، وعدة جوائز في المرافعة.",
-      "points_fr": "Concours international de plaidoiries pour les droits de l'homme – Mémorial de Caen, France\nPrix Mario Stasi – Paris\nPremier prix de la meilleure plaidoirie – Ordre national des avocats et section régionale de Tunis\nDeuxième prix – concours international « L'avocat et la paix »",
-      "points_en": "International human rights pleading competition – Caen Memorial, France\nMario Stasi Prize competition – Paris\nFirst prize for best pleading – National Bar Association and Tunis regional branch\nSecond prize – international competition “The Lawyer and Peace”",
+      "points_fr": "Concours international de plaidoiries pour les droits de l'homme – Mémorial de Caen, France\nConcours international de plaidoirie Mario Stasi – Paris\nPremier prix de la meilleure plaidoirie – Ordre national des avocats et section régionale de Tunis\nDeuxième prix – concours international « L'avocat et la paix »",
+      "points_en": "International human rights advocacy competition – Caen Memorial, France\nMario Stasi international advocacy competition – Paris\nFirst prize for best oral advocacy – National Bar Association and Tunis regional branch\nSecond prize – international competition “The Lawyer and Peace”",
       "points_ar": "المسابقة العالمية للترافع في حقوق الإنسان – نُصب «الميموريال» بكاين، فرنسا\nالمسابقة الدولية للمرافعة «ماريو ستاسي» – باريس\nالجائزة الأولى لأحسن مرافعة – الهيئة الوطنية للمحامين والفرع الجهوي بتونس\nالجائزة الثانية – المناظرة الدولية «المحامي والسلام»"
     },
     {
@@ -20,8 +20,8 @@
       "titre_fr": "Coopération et formation",
       "titre_en": "Cooperation and training",
       "titre_ar": "التعاون الدولي والتكوين",
-      "texte_fr": "Formateur de formateurs et expert associé, il a contribué à la rédaction de guides juridiques et à la formation d'avocats et de magistrats sur les garanties du procès équitable.",
-      "texte_en": "A trainer of trainers and associate expert, he has contributed to drafting legal guides and to training lawyers and judges on fair trial guarantees.",
+      "texte_fr": "Formateur de formateurs et expert associé, il a contribué à la rédaction de guides juridiques et à la formation d'avocats et de magistrats sur les garanties du procès équitable et les droits de la défense.",
+      "texte_en": "A trainer of trainers and associate expert, he has contributed to drafting legal guides and to training lawyers and judges on fair trial guarantees and the rights of the defence.",
       "texte_ar": "مدرّب للمدرّبين وخبير متعاون، ساهم في تحرير أدلة قانونية وفي تأطير المحامين والقضاة حول ضمانات المحاكمة العادلة وحقوق الدفاع.",
       "points_fr": "American Bar Association (ABA)\nCoopération tuniso-allemande\nOrganisation mondiale contre la torture (OMCT)\nAvocats sans frontières (ASF)",
       "points_en": "American Bar Association (ABA)\nTunisian-German cooperation\nWorld Organisation Against Torture (OMCT)\nAvocats Sans Frontières (ASF)",
@@ -76,7 +76,7 @@
       "texte_ar": "كلية الحقوق والعلوم السياسية بتونس."
     },
     {
-      "date_fr": "Dès 2014",
+      "date_fr": "Depuis 2014",
       "date_en": "Since 2014",
       "date_ar": "منذ 2014",
       "titre_fr": "Expert – réforme de la procédure pénale",
@@ -101,11 +101,11 @@
       "date_fr": "Diplôme complémentaire",
       "date_en": "Additional diploma",
       "date_ar": "شهادة تكميلية",
-      "titre_fr": "Droit et éthique médicale",
+      "titre_fr": "Droit médical et éthique médicale",
       "titre_en": "Medical law and ethics",
       "titre_ar": "القانون والأخلاقيات الطبية",
       "texte_fr": "Études complémentaires – Faculté de médecine de Monastir.",
-      "texte_en": "Complementary studies – Faculty of Medicine of Monastir.",
+      "texte_en": "Further studies – Faculty of Medicine of Monastir.",
       "texte_ar": "شهادة الدراسات التكميلية – كلية الطب بالمنستير."
     }
   ],
@@ -155,7 +155,7 @@
       "titre_en": "Administrative litigation",
       "titre_ar": "المنازعات الإدارية",
       "texte_fr": "Avocat de la municipalité de La Soukra (5 ans), de la municipalité d'El Mourouj (4 ans) et de La Poste (5 ans)",
-      "texte_en": "Attorney for the Municipality of La Soukra (5 years), the Municipality of El Mourouj (4 years) and the Tunisian Post (5 years)",
+      "texte_en": "Attorney for the Municipality of La Soukra (5 years), the Municipality of El Mourouj (4 years) and Tunisian Post (5 years)",
       "texte_ar": "محامي بلدية سكرة (5 سنوات) وبلدية المروج (4 سنوات) والبريد (5 سنوات)"
     }
   ]

@@ -6,39 +6,9 @@
       "titre_fr": "Trophée d'honneur",
       "titre_en": "Honorary award",
       "titre_ar": "درع تكريم",
-      "texte_fr": "Contribution au colloque « Les procédures pénales à l'épreuve de la pratique » – Sbeïtla",
+      "texte_fr": "Contribution au colloque « La procédure pénale à l'épreuve de la pratique » – Sbeïtla",
       "texte_en": "Contribution to the symposium “Criminal Procedure Put to the Test of Practice” – Sbeitla",
       "texte_ar": "المساهمة في الندوة العلمية «الإجراءات الجزائية على محك التطبيق» – سبيطلة"
-    },
-    {
-      "photo": "/images/prix-plaidoirie.jpg",
-      "date": "2014 – 2015",
-      "titre_fr": "Prix de la meilleure plaidoirie",
-      "titre_en": "Best Pleading Award",
-      "titre_ar": "جائزة أحسن مرافعة",
-      "texte_fr": "Ordre national des avocats de Tunisie – « Guerre et paix »",
-      "texte_en": "Tunisian National Bar Association – “War and Peace”",
-      "texte_ar": "الهيئة الوطنية للمحامين بتونس – «الحرب والسلم»"
-    },
-    {
-      "photo": "/images/iwatch.jpg",
-      "date": "2016",
-      "titre_fr": "Premier prix « Plaidoirie contre la corruption »",
-      "titre_en": "First prize, “Pleading against Corruption”",
-      "titre_ar": "الجائزة الأولى «مرافعة ضد الفساد»",
-      "texte_fr": "Organisation I Watch",
-      "texte_en": "I Watch organisation",
-      "texte_ar": "منظمة أنا يقظ"
-    },
-    {
-      "photo": "/images/avocat-paix.jpg",
-      "date": "2017",
-      "titre_fr": "Concours international de plaidoirie",
-      "titre_en": "International pleading competition",
-      "titre_ar": "المناظرة الدولية في الترافع",
-      "texte_fr": "Hommage de l'Ordre national des avocats – « L'avocat et la paix »",
-      "texte_en": "Tribute from the National Bar Association – “The Lawyer and Peace”",
-      "texte_ar": "تكريم من الهيئة الوطنية للمحامين – «المحامي والسلام»"
     },
     {
       "photo": "/images/aba.jpg",
@@ -54,9 +24,11 @@
       "photo": "/images/whatsapp-image-2026-12-18-at-4.36.59-pm.jpeg",
       "date": "2026",
       "titre_ar": "تكريم",
-      "titre_fr": "t",
+      "titre_fr": "Trophée d'honneur",
+      "titre_en": "Honorary award",
       "texte_ar": "تكريم ",
-      "texte_fr": "تكريم"
+      "texte_fr": "Hommage à Maître Adnen ABIDI",
+      "texte_en": "Tribute to Lawyer Adnen Abidi"
     }
   ],
   "trophees": [
@@ -66,7 +38,7 @@
   "certificats": [
     {
       "photo": "/images/cert-7.jpg",
-      "titre_fr": "Formateur expert – loi n° 5 de 2016",
+      "titre_fr": "Expert et formateur – loi n° 5 de 2016",
       "titre_en": "Expert and trainer – Law No. 5 of 2016",
       "titre_ar": "خبير ومدرّب – القانون عدد 5 لسنة 2016",
       "date": "ABA"
@@ -80,22 +52,22 @@
     },
     {
       "photo": "/images/cert-8.jpg",
-      "titre_fr": "Lutte contre la traite des personnes – avancé",
-      "titre_en": "Combating human trafficking – advanced",
+      "titre_fr": "Lutte contre la traite des personnes – niveau avancé",
+      "titre_en": "Combating human trafficking – advanced level",
       "titre_ar": "مكافحة الاتجار بالأشخاص – مستوى متقدم",
       "date": "2019"
     },
     {
       "photo": "/images/cert-9.jpg",
-      "titre_fr": "Lutte contre la traite des personnes – intermédiaire",
-      "titre_en": "Combating human trafficking – intermediate",
+      "titre_fr": "Lutte contre la traite des personnes – niveau intermédiaire",
+      "titre_en": "Combating human trafficking – intermediate level",
       "titre_ar": "مكافحة الاتجار بالأشخاص – مستوى متوسط",
       "date": "2019"
     },
     {
       "photo": "/images/cert-10.jpg",
       "titre_fr": "Lutte contre la traite des personnes – initiation",
-      "titre_en": "Combating human trafficking – introductory",
+      "titre_en": "Combating human trafficking – introductory level",
       "titre_ar": "مكافحة الاتجار بالأشخاص – مستوى تمهيدي",
       "date": "2019"
     },
@@ -129,7 +101,7 @@
     },
     {
       "photo": "/images/cert-25.jpg",
-      "titre_fr": "Concours national de plaidoyer « Parlons climat »",
+      "titre_fr": "Concours national de plaidoyer « Parlons climat » (participation)",
       "titre_en": "National climate advocacy competition (participation)",
       "titre_ar": "المسابقة الوطنية للمرافعة حول المناخ (مشاركة)",
       "date": "2017"

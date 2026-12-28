@@ -4,13 +4,13 @@
       "photo": "/images/galerie-escalier.jpg",
       "titre_ar": "الأستاذ عدنان العبيدي برداء المحاماة",
       "titre_fr": "Maître Adnen ABIDI en robe d'avocat",
-      "titre_en": "Maître Adnen ABIDI in his lawyer's robe"
+      "titre_en": "Lawyer Adnen Abidi in his robe"
     },
     {
       "photo": "/images/galerie-plaidoirie.jpg",
       "titre_ar": "أثناء الترافع في مسابقة دولية للمرافعة",
       "titre_fr": "En pleine plaidoirie, lors d'un concours international",
-      "titre_en": "Pleading at an international competition"
+      "titre_en": "Arguing a case at an international competition"
     },
     {
       "photo": "/images/galerie-bibliotheque.jpg",
@@ -22,7 +22,7 @@
       "photo": "/images/galerie-concours.jpg",
       "titre_ar": "مع محامين مشاركين في المسابقة الدولية للمرافعة",
       "titre_fr": "Avec des confrères au concours international de plaidoiries",
-      "titre_en": "With fellow lawyers at the international pleading competition"
+      "titre_en": "With fellow lawyers at the international advocacy competition"
     },
     {
       "photo": "/images/galerie-costume.jpg",
@@ -69,7 +69,8 @@
     {
       "photo": "/images/whatsapp-image-2026-12-18-at-4.36.59-pm.jpeg",
       "titre_ar": "درع تكريم",
-      "titre_fr": "c"
+      "titre_fr": "Trophée d'honneur",
+      "titre_en": "Honorary award"
     }
   ]
 }
