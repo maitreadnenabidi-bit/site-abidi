@@ -40,8 +40,15 @@ export default {
     // Échange attendu par Decap CMS : la fenêtre s'annonce, le tableau de bord répond, puis le jeton lui est envoyé.
     return new Response(`<!DOCTYPE html><meta charset="utf-8"><title>Connexion</title><p>${jeton ? 'Connexion réussie…' : 'GitHub a refusé la connexion.'}</p>
 <script>
+// Sur téléphone, le lien avec la page d'origine peut être perdu : sans réponse, on enregistre la session comme le fait Decap et on ouvre le tableau de bord ici.
+const secours = ${jeton ? `setTimeout(() => {
+  localStorage.setItem('decap-cms-user', ${js(JSON.stringify({ token: jeton, backendName: 'github' }))});
+  location.replace('/admin/');
+}, 2000)` : 0};
 addEventListener('message', e => {
-  if (e.source === opener && ${js(SITES)}.includes(e.origin)) opener.postMessage(${js(`authorization:github:${resultat}`)}, e.origin);
+  if (!opener || e.source !== opener || !${js(SITES)}.includes(e.origin)) return;
+  clearTimeout(secours);
+  opener.postMessage(${js(`authorization:github:${resultat}`)}, e.origin);
 });
 opener?.postMessage('authorizing:github', '*');
 </script>`, {
