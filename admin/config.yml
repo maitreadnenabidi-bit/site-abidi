@@ -10,7 +10,7 @@ backend:
     update: "Mise à jour du site : {{slug}}"
     delete: "Suppression : {{slug}}"
 
-locale: fr
+locale: ar
 site_url: /
 logo:
   src: ../logo.svg
@@ -22,6 +22,7 @@ editor:
 collections:
   - name: articles
     label: "المقالات"
+    description: "اكتب العنوان والنص بالعربية ثم اضغط على «نشر». كل ما كُتب بجانبه «اختياري» يمكن تركه فارغاً."
     label_singular: "مقال"
     folder: content/articles
     extension: json
@@ -34,60 +35,117 @@ collections:
     fields:
       - { name: titre_ar, label: "العنوان", widget: string }
       - { name: corps_ar, label: "نص المقال", widget: markdown, required: false, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], modes: [rich_text], hint: "بدون نص يظهر العنوان فقط في القائمة" }
-      - { name: photo, label: "صورة (اختياري)", widget: image, required: false }
+      - { name: photo, label: "صورة", widget: image, required: false }
       - { name: date, label: "التاريخ", widget: datetime, format: "YYYY-MM-DD", date_format: "DD/MM/YYYY", time_format: false, default: "{{now}}" }
-      - { name: brouillon, label: "مسودة: احفظ المقال دون إظهاره في الموقع", widget: boolean, required: false, default: false }
-      - { name: revue_ar, label: "المجلة أو الناشر (اختياري، إن سبق نشره)", widget: string, required: false }
-      - { name: titre_fr, label: "العنوان بالفرنسية (اختياري)", widget: string, required: false }
-      - { name: corps_fr, label: "النص بالفرنسية (اختياري)", widget: markdown, required: false, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], modes: [rich_text] }
-      - { name: revue_fr, label: "المجلة بالفرنسية (اختياري)", widget: string, required: false }
-      - { name: titre_en, label: "العنوان بالإنجليزية (اختياري)", widget: string, required: false }
-      - { name: corps_en, label: "النص بالإنجليزية (اختياري)", widget: markdown, required: false, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], modes: [rich_text] }
-      - { name: revue_en, label: "المجلة بالإنجليزية (اختياري)", widget: string, required: false }
+      - { name: brouillon, label: "مسودة (لا يظهر للزوار)", widget: boolean, required: false, default: false }
+      - { name: revue_ar, label: "المجلة أو الناشر (إن سبق نشره)", widget: string, required: false }
+      - { name: titre_fr, label: "العنوان بالفرنسية", widget: string, required: false }
+      - { name: corps_fr, label: "النص بالفرنسية", widget: markdown, required: false, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], modes: [rich_text] }
+      - { name: revue_fr, label: "المجلة بالفرنسية", widget: string, required: false }
+      - { name: titre_en, label: "العنوان بالإنجليزية", widget: string, required: false }
+      - { name: corps_en, label: "النص بالإنجليزية", widget: markdown, required: false, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image], modes: [rich_text] }
+      - { name: revue_en, label: "المجلة بالإنجليزية", widget: string, required: false }
+
+  - name: medias
+    label: "الصور والجوائز"
+    description: "اختر «الصور» أو «الجوائز والشهادات» لإضافة صورة أو حذفها أو تغيير ترتيبها."
+    files:
+      - name: galerie
+        label: "الصور"
+        file: content/galerie.json
+        fields:
+          - name: photos
+            label: "الصور"
+            label_singular: "صورة"
+            widget: list
+            hint: "أول 8 صور تظهر في الشريط المتحرك بالصفحة الرئيسية. اسحب الصورة إلى الأعلى لإظهارها فيه."
+            summary: "{{fields.titre_ar}}"
+            fields:
+              - { name: photo, label: "الصورة", widget: image }
+              - { name: titre_ar, label: "التعليق (عربي)", widget: string }
+              - { name: titre_fr, label: "التعليق (فرنسي)", widget: string, required: false }
+              - { name: titre_en, label: "التعليق (إنجليزي)", widget: string, required: false }
+
+      - name: distinctions
+        label: "الجوائز والشهادات"
+        file: content/distinctions.json
+        fields:
+          - name: prix
+            label: "الجوائز"
+            label_singular: "جائزة"
+            widget: list
+            hint: "الجائزة الأولى في القائمة هي التي تظهر في الصفحة الرئيسية."
+            summary: "{{fields.date}} – {{fields.titre_ar}}"
+            fields:
+              - { name: photo, label: "الصورة", widget: image }
+              - { name: date, label: "السنة", widget: string }
+              - { name: titre_ar, label: "العنوان (عربي)", widget: string }
+              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string, required: false }
+              - { name: titre_en, label: "العنوان (إنجليزي)", widget: string, required: false }
+              - { name: texte_ar, label: "الجهة (عربي)", widget: string }
+              - { name: texte_fr, label: "الجهة (فرنسي)", widget: string, required: false }
+              - { name: texte_en, label: "الجهة (إنجليزي)", widget: string, required: false }
+          - name: trophees
+            label: "صور الدروع"
+            label_singular: "صورة"
+            widget: list
+            field: { name: photo, label: "الصورة", widget: image }
+          - name: certificats
+            label: "الشهادات"
+            label_singular: "شهادة"
+            widget: list
+            summary: "{{fields.titre_ar}}"
+            fields:
+              - { name: photo, label: "الصورة", widget: image }
+              - { name: titre_ar, label: "العنوان (عربي)", widget: string }
+              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string, required: false }
+              - { name: titre_en, label: "العنوان (إنجليزي)", widget: string, required: false }
+              - { name: date, label: "السنة أو الجهة", widget: string, required: false }
 
   - name: contenu
-    label: "محتوى الموقع"
+    label: "نصوص الموقع"
+    description: "نصوص الصفحة الرئيسية. نادراً ما تحتاج إلى تغيير."
     files:
       - name: textes
-        label: "الواجهة والمكتب والتأمين – Accueil"
+        label: "الواجهة والمكتب والتأمين"
         file: content/textes.json
         fields:
           - name: accueil
             label: "أعلى الصفحة"
             widget: object
             fields:
-              - { name: photo, label: "الصورة الرئيسية", widget: image }
+              - { name: photo, label: "الصورة الرئيسية للموقع", widget: image }
               - { name: accroche_ar, label: "الصفة (عربي)", widget: string }
-              - { name: accroche_fr, label: "الصفة (فرنسي)", widget: string }
-              - { name: accroche_en, label: "الصفة (إنجليزي – اختياري)", widget: string, required: false }
+              - { name: accroche_fr, label: "الصفة (فرنسي)", widget: string, required: false }
+              - { name: accroche_en, label: "الصفة (إنجليزي)", widget: string, required: false }
               - { name: texte_ar, label: "نص التقديم (عربي)", widget: text }
-              - { name: texte_fr, label: "نص التقديم (فرنسي)", widget: text }
-              - { name: texte_en, label: "نص التقديم (إنجليزي – اختياري)", widget: text, required: false }
+              - { name: texte_fr, label: "نص التقديم (فرنسي)", widget: text, required: false }
+              - { name: texte_en, label: "نص التقديم (إنجليزي)", widget: text, required: false }
           - name: cabinet
             label: "المكتب"
             widget: object
             fields:
               - { name: titre_ar, label: "العنوان (عربي)", widget: string }
-              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string }
-              - { name: titre_en, label: "العنوان (إنجليزي – اختياري)", widget: string, required: false }
+              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string, required: false }
+              - { name: titre_en, label: "العنوان (إنجليزي)", widget: string, required: false }
               - { name: texte_ar, label: "النص (عربي)", widget: text }
-              - { name: texte_fr, label: "النص (فرنسي)", widget: text }
-              - { name: texte_en, label: "النص (إنجليزي – اختياري)", widget: text, required: false }
+              - { name: texte_fr, label: "النص (فرنسي)", widget: text, required: false }
+              - { name: texte_en, label: "النص (إنجليزي)", widget: text, required: false }
           - name: assurance
             label: "التأمين"
             widget: object
             fields:
               - { name: titre_ar, label: "العنوان (عربي)", widget: string }
-              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string }
-              - { name: titre_en, label: "العنوان (إنجليزي – اختياري)", widget: string, required: false }
+              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string, required: false }
+              - { name: titre_en, label: "العنوان (إنجليزي)", widget: string, required: false }
 
       - name: parcours
-        label: "المسيرة ومهام الخبرة – Parcours"
+        label: "المسيرة ومهام الخبرة"
         file: content/parcours.json
         fields:
           - { name: intro_ar, label: "التقديم (عربي)", widget: text }
-          - { name: intro_fr, label: "التقديم (فرنسي)", widget: text }
-          - { name: intro_en, label: "التقديم (إنجليزي – اختياري)", widget: text, required: false }
+          - { name: intro_fr, label: "التقديم (فرنسي)", widget: text, required: false }
+          - { name: intro_en, label: "التقديم (إنجليزي)", widget: text, required: false }
           - name: profil
             label: "ملخص المسيرة (3 بطاقات)"
             label_singular: "بطاقة"
@@ -108,14 +166,14 @@ collections:
                   - { label: "العالم", value: monde }
                   - { label: "كتاب", value: livre }
               - { name: titre_ar, label: "العنوان (عربي)", widget: string }
-              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string }
-              - { name: titre_en, label: "العنوان (إنجليزي – اختياري)", widget: string, required: false }
+              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string, required: false }
+              - { name: titre_en, label: "العنوان (إنجليزي)", widget: string, required: false }
               - { name: texte_ar, label: "النص (عربي)", widget: text }
-              - { name: texte_fr, label: "النص (فرنسي)", widget: text }
-              - { name: texte_en, label: "النص (إنجليزي – اختياري)", widget: text, required: false }
+              - { name: texte_fr, label: "النص (فرنسي)", widget: text, required: false }
+              - { name: texte_en, label: "النص (إنجليزي)", widget: text, required: false }
               - { name: points_ar, label: "النقاط، كل نقطة في سطر (عربي)", widget: text }
-              - { name: points_fr, label: "النقاط، كل نقطة في سطر (فرنسي)", widget: text }
-              - { name: points_en, label: "النقاط، كل نقطة في سطر (إنجليزي – اختياري)", widget: text, required: false }
+              - { name: points_fr, label: "النقاط، كل نقطة في سطر (فرنسي)", widget: text, required: false }
+              - { name: points_en, label: "النقاط، كل نقطة في سطر (إنجليزي)", widget: text, required: false }
           - { name: photo, label: "الصورة", widget: image }
           - name: etapes
             label: "مراحل المسيرة"
@@ -124,14 +182,14 @@ collections:
             summary: "{{fields.date_ar}} – {{fields.titre_ar}}"
             fields:
               - { name: date_ar, label: "التاريخ (عربي)", widget: string }
-              - { name: date_fr, label: "التاريخ (فرنسي)", widget: string }
-              - { name: date_en, label: "التاريخ (إنجليزي – اختياري)", widget: string, required: false }
+              - { name: date_fr, label: "التاريخ (فرنسي)", widget: string, required: false }
+              - { name: date_en, label: "التاريخ (إنجليزي)", widget: string, required: false }
               - { name: titre_ar, label: "العنوان (عربي)", widget: string }
-              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string }
-              - { name: titre_en, label: "العنوان (إنجليزي – اختياري)", widget: string, required: false }
+              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string, required: false }
+              - { name: titre_en, label: "العنوان (إنجليزي)", widget: string, required: false }
               - { name: texte_ar, label: "التفاصيل (عربي)", widget: text }
-              - { name: texte_fr, label: "التفاصيل (فرنسي)", widget: text }
-              - { name: texte_en, label: "التفاصيل (إنجليزي – اختياري)", widget: text, required: false }
+              - { name: texte_fr, label: "التفاصيل (فرنسي)", widget: text, required: false }
+              - { name: texte_en, label: "التفاصيل (إنجليزي)", widget: text, required: false }
           - name: missions
             label: "مهام الخبرة"
             label_singular: "مهمة"
@@ -139,14 +197,14 @@ collections:
             summary: "{{fields.titre_ar}}"
             fields:
               - { name: titre_ar, label: "العنوان (عربي)", widget: string }
-              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string }
-              - { name: titre_en, label: "العنوان (إنجليزي – اختياري)", widget: string, required: false }
+              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string, required: false }
+              - { name: titre_en, label: "العنوان (إنجليزي)", widget: string, required: false }
               - { name: texte_ar, label: "التفاصيل (عربي)", widget: text }
-              - { name: texte_fr, label: "التفاصيل (فرنسي)", widget: text }
-              - { name: texte_en, label: "التفاصيل (إنجليزي – اختياري)", widget: text, required: false }
+              - { name: texte_fr, label: "التفاصيل (فرنسي)", widget: text, required: false }
+              - { name: texte_en, label: "التفاصيل (إنجليزي)", widget: text, required: false }
 
       - name: domaines
-        label: "مجالات العمل – Domaines"
+        label: "مجالات العمل"
         file: content/domaines.json
         fields:
           - name: domaines
@@ -169,58 +227,8 @@ collections:
                   - { label: "العالم", value: monde }
                   - { label: "كتاب", value: livre }
               - { name: titre_ar, label: "العنوان (عربي)", widget: string }
-              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string }
-              - { name: titre_en, label: "العنوان (إنجليزي – اختياري)", widget: string, required: false }
+              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string, required: false }
+              - { name: titre_en, label: "العنوان (إنجليزي)", widget: string, required: false }
               - { name: texte_ar, label: "الوصف (عربي)", widget: text }
-              - { name: texte_fr, label: "الوصف (فرنسي)", widget: text }
-              - { name: texte_en, label: "الوصف (إنجليزي – اختياري)", widget: text, required: false }
-
-      - name: distinctions
-        label: "الجوائز والشهادات – Distinctions"
-        file: content/distinctions.json
-        fields:
-          - name: prix
-            label: "الجوائز"
-            label_singular: "جائزة"
-            widget: list
-            summary: "{{fields.date}} – {{fields.titre_ar}}"
-            fields:
-              - { name: photo, label: "الصورة", widget: image }
-              - { name: date, label: "السنة", widget: string }
-              - { name: titre_ar, label: "العنوان (عربي)", widget: string }
-              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string }
-              - { name: titre_en, label: "العنوان (إنجليزي – اختياري)", widget: string, required: false }
-              - { name: texte_ar, label: "الجهة (عربي)", widget: string }
-              - { name: texte_fr, label: "الجهة (فرنسي)", widget: string }
-              - { name: texte_en, label: "الجهة (إنجليزي – اختياري)", widget: string, required: false }
-          - name: trophees
-            label: "صور الدروع"
-            label_singular: "صورة"
-            widget: list
-            field: { name: photo, label: "الصورة", widget: image }
-          - name: certificats
-            label: "الشهادات"
-            label_singular: "شهادة"
-            widget: list
-            summary: "{{fields.titre_ar}}"
-            fields:
-              - { name: photo, label: "الصورة", widget: image }
-              - { name: titre_ar, label: "العنوان (عربي)", widget: string }
-              - { name: titre_fr, label: "العنوان (فرنسي)", widget: string }
-              - { name: titre_en, label: "العنوان (إنجليزي – اختياري)", widget: string, required: false }
-              - { name: date, label: "السنة أو الجهة", widget: string, required: false }
-
-      - name: galerie
-        label: "الصور – Galerie"
-        file: content/galerie.json
-        fields:
-          - name: photos
-            label: "الصور"
-            label_singular: "صورة"
-            widget: list
-            summary: "{{fields.titre_ar}}"
-            fields:
-              - { name: photo, label: "الصورة", widget: image }
-              - { name: titre_ar, label: "التعليق (عربي)", widget: string }
-              - { name: titre_fr, label: "التعليق (فرنسي)", widget: string }
-              - { name: titre_en, label: "التعليق (إنجليزي – اختياري)", widget: string, required: false }
+              - { name: texte_fr, label: "الوصف (فرنسي)", widget: text, required: false }
+              - { name: texte_en, label: "الوصف (إنجليزي)", widget: text, required: false }

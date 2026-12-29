@@ -281,7 +281,7 @@ html:not(.clair) .fact .status.open { color: #7FD6A0; }
 .award h3 { font-size: 1.08rem; margin: .15rem 0 .3rem; }
 .award p { color: var(--muted); font-size: .9rem; }
 .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
-.photos img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: var(--radius); border: 1px solid var(--line); }
+.photos img { width: 100%; height: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: #1d1a15; border-radius: var(--radius); border: 1px solid var(--line); }
 .photos.two img { aspect-ratio: 16 / 9; }
 @media (max-width: 639px) { .photos.two { grid-template-columns: 1fr; } }
 .strip-title { font-size: 1.3rem; color: var(--gold); margin: 2.5rem 0 1rem; }
@@ -301,7 +301,7 @@ main [lang="ar"] { font-family: "Cairo", system-ui, sans-serif; } /* article en 
 main :is(h1, h2, h3) [lang="ar"], [lang="ar"].prose :is(h2, h3, h4) { font-family: "Amiri", serif; }
 .pubs h3 a:hover, .article h2 a:hover { color: var(--gold-light); }
 .article { display: flex; flex-direction: column; align-items: flex-start; }
-.article > img { width: calc(100% + 3rem); max-width: none; aspect-ratio: 16 / 9; object-fit: cover; margin: -1.5rem -1.5rem 1.2rem; }
+.article > img { width: calc(100% + 3rem); max-width: none; aspect-ratio: 16 / 9; object-fit: contain; background: #1d1a15; margin: -1.5rem -1.5rem 1.2rem; }
 .article h2 { font-size: 1.25rem; line-height: 1.45; margin: .35rem 0 .6rem; }
 .article h2 a::after { content: ""; position: absolute; inset: 0; } /* toute la carte est cliquable */
 .article .revue { color: var(--text-2); }
@@ -314,7 +314,7 @@ main :is(h1, h2, h3) [lang="ar"], [lang="ar"].prose :is(h2, h3, h4) { font-famil
 .lecture h1 { font-size: clamp(1.8rem, 6.5vw, 2.7rem); line-height: 1.4; margin: .4rem 0 .8rem; }
 .lecture header p, .note { color: var(--muted); }
 .note { font-size: .9rem; margin-bottom: 1.25rem; }
-.couverture { width: 100%; height: auto; max-height: 460px; object-fit: cover; object-position: 50% 40%; border-radius: var(--radius); border: 1px solid var(--line); margin-bottom: 2rem; }
+.couverture { width: 100%; height: auto; max-height: 460px; object-fit: contain; background: #1d1a15; border-radius: var(--radius); border: 1px solid var(--line); margin-bottom: 2rem; }
 .prose { color: var(--text-2); font-size: 1.08rem; line-height: 2; overflow-wrap: anywhere; }
 .prose > * + * { margin-top: 1.2rem; }
 .prose :is(h2, h3, h4) { color: var(--text); line-height: 1.5; margin-top: 2.2rem; }
@@ -475,7 +475,7 @@ footer p + p { margin-top: .4rem; }
 .clair .btn-outline { border-color: #0F1B2D; }
 .clair :is(.brand small, .eyebrow, .lang-btn, .nav a[aria-current], main .date, .lire, .retour) { color: #866431; } /* petits textes dorés lisibles sur fond clair */
 .clair .seal { filter: drop-shadow(0 6px 14px rgba(15,27,45,.35)); }
-.clair .award a, .clair .certificats img { background: #F6F2EA; }
+.clair .award a, .clair .certificats img, .clair .photos img, .clair .article > img, .clair .couverture { background: #F6F2EA; }
 .clair .rdv :is(input, select) { color-scheme: light; border-color: #8A8577; }
 .clair .status.open { color: #1B7A43; }
 .clair .acts .wa { color: #128C4A; }

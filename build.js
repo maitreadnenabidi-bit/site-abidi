@@ -9,11 +9,15 @@ const lire = nom => JSON.parse(fs.readFileSync(ici(`content/${nom}.json`), 'utf8
 
 const e = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const src = p => e(encodeURI(p.replace(/^\//, '')));
-// Champ trilingue : o.titre_fr / _ar / _en. Sans anglais, on affiche le français
-const t = (o, champ) => `<span class="fr">${e(o[champ + '_fr'])}</span><span class="ar">${e(o[champ + '_ar'])}</span><span class="en">${e(o[champ + '_en'] || o[champ + '_fr'])}</span>`;
+// Champ trilingue : o.titre_fr / _ar / _en. Sans anglais, on affiche le français ; sans français, l'arabe
+const t = (o, champ) => {
+  const fr = o[champ + '_fr']?.trim(), en = o[champ + '_en']?.trim() || fr, ar = e(o[champ + '_ar']);
+  const span = (l, x) => x ? `<span class="${l}">${e(x)}</span>` : `<span class="${l}" lang="ar" dir="rtl">${ar}</span>`;
+  return `${span('fr', fr)}<span class="ar">${ar}</span>${span('en', en)}`;
+};
 const date = o => o.date_fr === o.date_ar ? `<bdi>${e(o.date_fr)}</bdi>` : t(o, 'date');
 // Une ligne du champ = une puce
-const puces = (o, champ) => ['fr', 'ar', 'en'].map(l => `<ul class="${l}">${String(o[`${champ}_${l}`] || o[champ + '_fr'] || '').split('\n').filter(x => x.trim()).map(x => `<li>${e(x.trim())}</li>`).join('')}</ul>`).join('');
+const puces = (o, champ) => ['fr', 'ar', 'en'].map(l => `<ul class="${l}">${String(o[`${champ}_${l}`] || o[champ + '_fr'] || o[champ + '_ar'] || '').split('\n').filter(x => x.trim()).map(x => `<li>${e(x.trim())}</li>`).join('')}</ul>`).join('');
 const lignes = (liste, f) => liste.map(f).join('\n        ');
 const lien = (photo, alt) => `<a href="${src(photo)}" target="_blank" rel="noopener"><img src="${src(photo)}" alt="${e(alt)}" loading="lazy"></a>`;
 

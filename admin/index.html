@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,6 +10,12 @@
     /* saisie : l'arabe s'écrit de droite à gauche, le français de gauche à droite */
     input[type="text"], textarea { unicode-bidi: plaintext; text-align: start; }
     div:has(> div > label[for^="corps_ar"]) > div [data-slate-editor] { direction: rtl; }
+    label, p, h1, h2 { unicode-bidi: plaintext; }
+    /* téléphone : l'éditeur de Decap impose 800px de large */
+    @media (max-width: 799px) {
+      [class*="EditorContainer"], [class*="ToolbarContainer"] { min-width: 0 !important; }
+      [class*="ToolbarSectionMain"] a { display: none; } /* lien vers le site : la place manque */
+    }
   </style>
 </head>
 <body>
